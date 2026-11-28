@@ -34,7 +34,7 @@ decision is in [`decisions.md`](decisions.md), and the contract every agent work
 | Agents | 7 (2 builders, 1 integrator, 2 reviewers, 1 fixer, 1 documenter) |
 | Tool calls made by the agents | 212 |
 | Tokens used by the agents | about 1.36 million (input, output and cache writes) plus 24.5 million cache reads, measured from the transcripts |
-| Estimated cost | ≈ $37 at API list prices: $14.91 for the 7 agents, about $22 for the orchestrating session. Breakdown and comparison with the sibling repo in [costs.md](costs.md) |
+| Estimated cost | ≈ $47 at API list prices: $14.91 for the 7 agents, about $32 for the orchestrating session. Breakdown and comparison with the sibling repo in [costs.md](costs.md) |
 | Unit tests | 75, 1.2 s for the whole suite ([log](evidence/01-tests.txt)); 52 before the review fixes |
 | Independent review | 27 findings: 0 critical, 6 high, 12 medium, 9 low ([full list](evidence/04-review-findings.md)) |
 | Outcome of the review | 23 fixed, 3 fixed except for one optional suggestion each, 1 skipped with a written reason |
@@ -173,10 +173,9 @@ independent machine check, not a human review.
 
 ## Known limitations
 
-- The CI workflow has not run on GitHub at the time of writing; nothing is committed or
-  pushed yet. Its commands were reproduced in a clean local copy
-  ([log](evidence/06-ci-smoke-simulation.txt)), where all exited 0. GitHub's runner is
-  untested.
+- CI: the first run on GitHub passed in 19 s ([run 46168569924](https://github.com/oCury/llm-tokenization-explained/actions/runs/46168569924)), on Ubuntu with a fresh
+  `tiktoken` download. Before that, its commands had been reproduced in a clean local copy
+  ([log](evidence/06-ci-smoke-simulation.txt)).
 - Timings come from one Apple Silicon laptop (Python 3.12.16, `tiktoken` 0.14.0) and drift by
   a few hundredths of a second between runs. Counts, IDs and merges are deterministic.
 - `part1-text-to-tokens/output/tokenizer.json` is git-ignored. On a fresh clone, run Part 1

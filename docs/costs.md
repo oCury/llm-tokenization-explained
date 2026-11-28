@@ -15,6 +15,11 @@ is recorded here like any other measurement. Raw numbers: [`evidence/07-cost-dat
   numbers; they say what the same work would cost through the API.
 - The tool-call count from the transcripts (212) matches the count the workflow tool
   reported on its own, which is a check that nothing was missed or double-counted.
+- **Why deduplication matters.** One API response is stored as several transcript records
+  (one for the thinking, one per tool call), and every record repeats the same usage
+  numbers. In the orchestrating session, 65 responses became 142 records. A local cost
+  tracker that summed records reported about $66 for the session, roughly double the real
+  figure. Counting each message id once gives the numbers below.
 
 ## Result
 
@@ -28,12 +33,11 @@ is recorded here like any other measurement. Raw numbers: [`evidence/07-cost-dat
 | Fixer | Sonnet | 48 | 55,262 | 8.78 M | $4.31 |
 | Documenter | Sonnet | 9 | 20,298 | 1.15 M | $1.26 |
 | **7 agents** | | **168** | **219,755** | **24.55 M** | **$14.91** |
-| Orchestrating session (spec, launch, verification, this page) | Opus | 46 | 58,877 | 9.01 M | $22.01 |
-| **Total** | | | | | **≈ $37** |
+| Orchestrating session (spec, launch, verification, docs, CI check) | Opus | 65 | 81,644 | 13.97 M | $31.76 |
+| **Total** | | | | | **≈ $47** |
 
-The orchestrating-session figure was measured when this page was written, after the
-verification. The few turns that followed (commit, final summary) are not included and add
-a few dollars.
+The orchestrating-session figure was measured after the first CI run on GitHub. Only the
+final documentation commit came after it.
 
 Wall time of the agent team: 1,489 s (about 25 minutes), 212 tool calls, no agent failed.
 
@@ -42,7 +46,7 @@ Wall time of the agent team: 1,489 s (about 25 minutes), 212 tool calls, no agen
 | Control | Effect, measured |
 |---|---|
 | Every agent on Sonnet instead of Opus | The same token counts priced at Opus rates would be **$74.60** for the agents instead of $14.91, so about $60 saved. |
-| Prompt caching | Without caching, the same tokens would cost about **$223** in total instead of $37. Cache reads are 94% of all tokens processed by the agents. |
+| Prompt caching | Without caching, the same tokens would cost about **$300** in total instead of $47. Cache reads are 94% of all tokens processed by the agents. |
 | A fixed team size in the script, and no agent allowed to start agents | 7 agents planned, 7 ran. No runaway fan-out. |
 | Facts measured before the build (`design-spec.md` §2) | The builders started from verified token IDs instead of looking them up, and one wrong sentence in the spec (the 100,277 arithmetic) was caught by a reviewer, not shipped. |
 
@@ -57,8 +61,8 @@ session. Its cost page listed three lessons, and this build applied them:
    high-severity problems, including a wrong explanation of the vocabulary size and two
    tests that would pass even if the code were wrong.
 2. **A cap on scale in the script.** Done (fixed list of agents, no sub-agents).
-3. **A short orchestrating session.** Partly done. The session was about $22 instead of
-   about $82, but it is still the largest single line (60% of the total), because every turn
+3. **A short orchestrating session.** Partly done. The session was about $32 instead of
+   about $82, but it is still the largest single line (68% of the total), because every turn
    of the orchestrating session re-reads a large cached context.
 
 The work is also smaller than the sibling's (no neural network to train), so not all of
@@ -73,5 +77,6 @@ line above.
 - **Fewer orchestrator turns during verification.** Several checks were run one at a time;
   batching them into one script would cut the turns, and each turn re-reads the cached
   context.
-- The forecast before the build was **$35–50**; the measured result, about $37 plus the
-  final turns, landed inside it.
+- The forecast before the build was **$35–50**; the measured result, about $47, landed
+  inside it, but near the top: the verification and documentation turns after the agents
+  finished cost about $17 of it.

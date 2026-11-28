@@ -110,23 +110,23 @@
  "orchestrating_session": {
   "role": "orchestrating session (main)",
   "model": "claude-opus-5-5",
-  "api_calls": 46,
-  "input": 98,
-  "output": 58877,
-  "cache_write": 217400,
-  "cache_read": 9008792,
-  "tool_calls": 48,
-  "est_usd": 22.01,
-  "est_usd_without_cache": 142.81,
-  "est_usd_if_opus": 22.01
+  "api_calls": 65,
+  "input": 140,
+  "output": 81644,
+  "cache_write": 249314,
+  "cache_read": 13974929,
+  "tool_calls": 66,
+  "est_usd": 31.76,
+  "est_usd_without_cache": 219.49,
+  "est_usd_if_opus": 31.76
  },
  "totals": {
   "agents_usd": 14.91,
   "agents_tokens": 25901174,
   "agents_tool_calls": 212,
-  "session_usd": 22.01,
-  "all_usd": 36.92,
-  "all_usd_without_cache": 223.14,
+  "session_usd": 31.76,
+  "all_usd": 46.67,
+  "all_usd_without_cache": 299.82,
   "agents_usd_if_opus": 74.6
  }
 }
