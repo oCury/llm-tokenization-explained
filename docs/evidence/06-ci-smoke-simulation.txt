@@ -1,0 +1,385 @@
+Evidence 06: simulated CI sequence (fresh copy, no output/ folder, vocab 300 smoke run)
+Date: 2026-11-28
+Python: 3.12.16  tiktoken: 0.14.0
+Machine: Darwin arm64 (laptop, timings vary)
+Working directory: fresh copy of the repo (no .venv, no output/)
+==============================================================================
+
+$ python -m unittest discover -s tests -v
+test_encode_matches_naive_on_random_texts (test_bpe.AgainstPlainVersionTests.test_encode_matches_naive_on_random_texts) ... ok
+test_runs_of_one_symbol (test_bpe.AgainstPlainVersionTests.test_runs_of_one_symbol) ... ok
+test_training_matches_plain_on_random_texts (test_bpe.AgainstPlainVersionTests.test_training_matches_plain_on_random_texts) ... ok
+test_encode (test_bpe.HandWorkedExampleTests.test_encode) ... ok
+test_merges (test_bpe.HandWorkedExampleTests.test_merges) ... ok
+test_overlapping_run_merges_left_to_right (test_bpe.HandWorkedExampleTests.test_overlapping_run_merges_left_to_right) ... ok
+test_records (test_bpe.HandWorkedExampleTests.test_records) ... ok
+test_encode_applies_lowest_rank_first (test_bpe.RankOrderTests.test_encode_applies_lowest_rank_first) ... ok
+test_later_merge_can_build_on_earlier_one (test_bpe.RankOrderTests.test_later_merge_can_build_on_earlier_one) ... ok
+test_decode_replaces_broken_utf8 (test_bpe.RoundTripTests.test_decode_replaces_broken_utf8) ... ok
+test_decode_unknown_id_raises (test_bpe.RoundTripTests.test_decode_unknown_id_raises) ... ok
+test_round_trip_after_training (test_bpe.RoundTripTests.test_round_trip_after_training) ... ok
+test_round_trip_before_training (test_bpe.RoundTripTests.test_round_trip_before_training) ... ok
+test_untrained_tokenizer_is_plain_utf8_bytes (test_bpe.RoundTripTests.test_untrained_tokenizer_is_plain_utf8_bytes) ... ok
+test_file_format (test_bpe.SaveLoadTests.test_file_format) ... ok
+test_load_missing_file_raises_file_not_found (test_bpe.SaveLoadTests.test_load_missing_file_raises_file_not_found) ... ok
+test_load_rejects_a_repeated_pair (test_bpe.SaveLoadTests.test_load_rejects_a_repeated_pair) ... ok
+test_load_rejects_corrupt_json_with_a_clear_error (test_bpe.SaveLoadTests.test_load_rejects_corrupt_json_with_a_clear_error) ... ok
+test_load_rejects_out_of_order_ids (test_bpe.SaveLoadTests.test_load_rejects_out_of_order_ids) ... ok
+test_load_rejects_unknown_symbol (test_bpe.SaveLoadTests.test_load_rejects_unknown_symbol) ... ok
+test_load_rejects_wrong_shapes (test_bpe.SaveLoadTests.test_load_rejects_wrong_shapes) ... ok
+test_load_rejects_wrong_version (test_bpe.SaveLoadTests.test_load_rejects_wrong_version) ... ok
+test_save_load_gives_identical_encodings (test_bpe.SaveLoadTests.test_save_load_gives_identical_encodings) ... ok
+test_count_is_overlapping_occurrences_not_replacements (test_bpe.TrainingRulesTests.test_count_is_overlapping_occurrences_not_replacements) ... ok
+test_more_merges_never_make_the_text_longer (test_bpe.TrainingRulesTests.test_more_merges_never_make_the_text_longer) ... ok
+test_readable_shows_spaces_and_newlines (test_bpe.TrainingRulesTests.test_readable_shows_spaces_and_newlines) ... ok
+test_stops_early_when_text_runs_out_of_pairs (test_bpe.TrainingRulesTests.test_stops_early_when_text_runs_out_of_pairs) ... ok
+test_train_plain_rejects_small_vocab (test_bpe.TrainingRulesTests.test_train_plain_rejects_small_vocab) ... ok
+test_training_again_starts_from_scratch (test_bpe.TrainingRulesTests.test_training_again_starts_from_scratch) ... ok
+test_training_is_deterministic (test_bpe.TrainingRulesTests.test_training_is_deterministic) ... ok
+test_vocab_bytes_are_concatenations (test_bpe.TrainingRulesTests.test_vocab_bytes_are_concatenations) ... ok
+test_vocab_size_256_learns_nothing (test_bpe.TrainingRulesTests.test_vocab_size_256_learns_nothing) ... ok
+test_vocab_size_below_256_raises (test_bpe.TrainingRulesTests.test_vocab_size_below_256_raises) ... ok
+test_corrupt_file_trains_in_memory_and_says_why (test_part1.OurTokenizerFallbackTests.test_corrupt_file_trains_in_memory_and_says_why) ... ok
+test_missing_file_trains_in_memory (test_part1.OurTokenizerFallbackTests.test_missing_file_trains_in_memory) ... ok
+test_step1_accepts_custom_text (test_part1.StepScriptTests.test_step1_accepts_custom_text) ... ok
+test_step1_rejects_empty_text (test_part1.StepScriptTests.test_step1_rejects_empty_text) ... ok
+test_step1_runs_and_shows_multibyte_characters (test_part1.StepScriptTests.test_step1_runs_and_shows_multibyte_characters) ... ok
+test_step2_rejects_vocab_below_256 (test_part1.StepScriptTests.test_step2_rejects_vocab_below_256) ... ok
+test_step2_reports_a_corpus_that_is_not_utf8 (test_part1.StepScriptTests.test_step2_reports_a_corpus_that_is_not_utf8) ... ok
+test_step2_reports_a_missing_corpus_without_a_traceback (test_part1.StepScriptTests.test_step2_reports_a_missing_corpus_without_a_traceback) ... ok
+test_step2_reports_an_empty_corpus (test_part1.StepScriptTests.test_step2_reports_an_empty_corpus) ... ok
+test_step2_trains_on_a_small_corpus_and_saves_json (test_part1.StepScriptTests.test_step2_trains_on_a_small_corpus_and_saves_json) ... ok
+test_step3_reproduces_the_demos (test_part1.StepScriptTests.test_step3_reproduces_the_demos) ... ok
+test_all_caps_demo (test_part1.TiktokenDemoTests.test_all_caps_demo) ... ok
+test_case_and_spacing_change_the_tokens (test_part1.TiktokenDemoTests.test_case_and_spacing_change_the_tokens) ... ok
+test_cl100k_ids_match_the_video_demos (test_part1.TiktokenDemoTests.test_cl100k_ids_match_the_video_demos) ... ok
+test_emoji_is_split_across_tokens_and_needs_all_of_them (test_part1.TiktokenDemoTests.test_emoji_is_split_across_tokens_and_needs_all_of_them) ... ok
+test_n_vocab_is_highest_id_plus_one_not_a_count_of_tokens (test_part1.TiktokenDemoTests.test_n_vocab_is_highest_id_plus_one_not_a_count_of_tokens) ... ok
+test_round_trip_through_tiktoken (test_part1.TiktokenDemoTests.test_round_trip_through_tiktoken) ... ok
+test_vocabulary_sizes (test_part1.TiktokenDemoTests.test_vocabulary_sizes) ... ok
+test_attention_ratio_is_squared (test_part2.SequenceLengthTest.test_attention_ratio_is_squared) ... ok
+test_bytes_exceed_characters_for_non_ascii (test_part2.SequenceLengthTest.test_bytes_exceed_characters_for_non_ascii) ... ok
+test_empty_corpus_is_a_clear_error (test_part2.SequenceLengthTest.test_empty_corpus_is_a_clear_error) ... ok
+test_lengths_differ_detects_wide_characters (test_part2.SequenceLengthTest.test_lengths_differ_detects_wide_characters) ... ok
+test_lengths_for_ascii_text (test_part2.SequenceLengthTest.test_lengths_for_ascii_text) ... ok
+test_missing_corpus_is_a_clear_error (test_part2.SequenceLengthTest.test_missing_corpus_is_a_clear_error) ... ok
+test_missing_tokenizer_file_is_reported_not_raised (test_part2.SequenceLengthTest.test_missing_tokenizer_file_is_reported_not_raised) ... ok
+test_real_encoding_gives_shorter_sequences_than_characters (test_part2.SequenceLengthTest.test_real_encoding_gives_shorter_sequences_than_characters) ... ok
+test_table_is_relative_to_reference (test_part2.SequenceLengthTest.test_table_is_relative_to_reference) ... ok
+test_leading_space_makes_ubiquitous_one_token (test_part2.TokenIdsTest.test_leading_space_makes_ubiquitous_one_token) ... ok
+test_o200k_changes_the_numbers (test_part2.TokenIdsTest.test_o200k_changes_the_numbers) ... ok
+test_rows_decode_back_to_the_text (test_part2.TokenIdsTest.test_rows_decode_back_to_the_text) ... ok
+test_single_token_hides_all_three_rs (test_part2.TokenIdsTest.test_single_token_hides_all_three_rs) ... ok
+test_special_token_text_is_treated_as_ordinary_text (test_part2.TokenIdsTest.test_special_token_text_is_treated_as_ordinary_text) ... ok
+test_split_emoji_rows_keep_their_raw_bytes (test_part2.TokenIdsTest.test_split_emoji_rows_keep_their_raw_bytes) ... ok
+test_step1_script_prints_the_key_point (test_part2.TokenIdsTest.test_step1_script_prints_the_key_point) ... ok
+test_strawberry_is_one_token_inside_the_real_question (test_part2.TokenIdsTest.test_strawberry_is_one_token_inside_the_real_question) ... ok
+test_strawberry_variants_split_differently (test_part2.TokenIdsTest.test_strawberry_variants_split_differently) ... ok
+test_ubiquitous_is_three_tokens (test_part2.TokenIdsTest.test_ubiquitous_is_three_tokens) ... ok
+test_vocab_size_matches_the_video (test_part2.TokenIdsTest.test_vocab_size_matches_the_video) ... ok
+test_count_is_case_sensitive (test_part2.UseCodeTest.test_count_is_case_sensitive) ... ok
+test_count_r_in_strawberry (test_part2.UseCodeTest.test_count_r_in_strawberry) ... ok
+test_every_third_character (test_part2.UseCodeTest.test_every_third_character) ... ok
+test_indexed_table_marks_picked_positions (test_part2.UseCodeTest.test_indexed_table_marks_picked_positions) ... ok
+
+----------------------------------------------------------------------
+Ran 75 tests in 2.147s
+
+OK
+
+[exit 0, wall time 2.24 s]
+
+------------------------------------------------------------------------------
+
+$ python part1-text-to-tokens/step1_bytes.py
+Text: 'hello world, olá 👋'
+
+The same text at three levels of detail
+  level        symbols in vocabulary    sequence length
+  characters   very large (Unicode)                  18
+  bytes        256                                   22
+  bits         2                                    176
+  Going from bits to bytes made the sequence 8x shorter.
+
+Characters are not bytes
+  code point  bytes  as numbers               char
+  U+0068      1      [104]                    'h'
+  U+0065      1      [101]                    'e'
+  U+006C      1      [108]                    'l'
+  U+006C      1      [108]                    'l'
+  U+006F      1      [111]                    'o'
+  U+0020      1      [32]                     ' '
+  U+0077      1      [119]                    'w'
+  U+006F      1      [111]                    'o'
+  U+0072      1      [114]                    'r'
+  U+006C      1      [108]                    'l'
+  U+0064      1      [100]                    'd'
+  U+002C      1      [44]                     ','
+  U+0020      1      [32]                     ' '
+  U+006F      1      [111]                    'o'
+  U+006C      1      [108]                    'l'
+  U+00E1      2      [195, 161]               'á'
+  U+0020      1      [32]                     ' '
+  U+1F44B     4      [240, 159, 145, 139]     '👋'
+
+The first 12 bytes, as numbers and as opaque IDs
+  numbers: [104, 101, 108, 108, 111, 32, 119, 111, 114, 108, 100, 44]
+  glyphs:  ⡨ ⡥ ⡬ ⡬ ⡯ ⠠ ⡷ ⡯ ⡲ ⡬ ⡤ ⠬
+  Each glyph is only a label for one of 256 symbols. What matters to a model is
+  which symbol it is, not the number or picture we use to write it down.
+
+18 characters became 22 bytes (4 extra), because
+accented letters take 2 bytes and emoji take up to 4 in UTF-8.
+Bytes are the first rung of the ladder. Byte Pair Encoding (bpe.py) climbs further:
+it adds new symbols for common byte pairs, trading a bigger vocabulary for a
+shorter sequence.
+
+[exit 0, wall time 0.02 s]
+
+------------------------------------------------------------------------------
+
+$ python part1-text-to-tokens/step2_train_bpe.py --vocab-size 300
+Corpus: tinyshakespeare.txt, 1,115,394 characters, 1,115,394 bytes
+Trained 44 merges (vocab 300) in 0.55 s
+
+The first 10 merges (a space is shown as the open box)
+  'times' = how often the pair occurred when it was chosen (overlapping repeats count)
+  rank  new id  pair of ids    times   new symbol
+  0     256     (101, 32)      27643   e␣
+  1     257     (116, 104)     22739   th
+  2     258     (116, 32)      16508   t␣
+  3     259     (115, 32)      15364   s␣
+  4     260     (100, 32)      14165   d␣
+  5     261     (44, 32)       14098   ,␣
+  6     262     (111, 117)     12730   ou
+  7     263     (101, 114)     11771   er
+  8     264     (105, 110)     10606   in
+  9     265     (121, 32)      10283   y␣
+
+The video's example pair (116, 32) = 't' then a space was merged at rank 2 (new id 258), 16508 times.
+
+Compression curve: a bigger vocabulary gives a shorter sequence
+  vocab size  sequence length  bytes per token
+         256        1,115,394             1.00
+         300          788,667             1.41
+
+Round trip decode(encode(text)) == text: OK
+  1,115,394 bytes -> 788,667 tokens in 0.56 s
+
+Saved tokenizer to part1-text-to-tokens/output/tokenizer.json
+
+[exit 0, wall time 1.17 s]
+
+------------------------------------------------------------------------------
+
+$ python part1-text-to-tokens/step3_gpt4_tokenizer.py
+Encoding: cl100k_base (GPT-4), n_vocab = 100,277
+
+The video's demos
+  'hello world'
+    2 tokens: [15339, 1917]
+    pieces:  ['hello', '␣world']
+  'helloworld'
+    2 tokens: [71, 96392]
+    pieces:  ['h', 'elloworld']
+  'hello  world'
+    3 tokens: [15339, 220, 1917]
+    pieces:  ['hello', '␣', '␣world']
+  'Hello world'
+    2 tokens: [9906, 1917]
+    pieces:  ['Hello', '␣world']
+  'HELLO WORLD'
+    3 tokens: [51812, 1623, 51991]
+    pieces:  ['HEL', 'LO', '␣WORLD']
+
+Vocabulary sizes (n_vocab = highest token ID + 1)
+  encoding      n_vocab  learned tokens  special tokens
+  gpt2           50,257          50,256               1
+  cl100k_base   100,277         100,256               5
+  o200k_base    200,019         199,998               2
+
+cl100k_base: 100,256 learned tokens use IDs 0 to 100,255.
+Its special tokens sit at these IDs, with unused IDs in between:
+   100257  <|endoftext|>
+   100258  <|fim_prefix|>
+   100259  <|fim_middle|>
+   100260  <|fim_suffix|>
+   100276  <|endofprompt|>
+
+Tokens are bytes, not always characters: '👋' is 4 UTF-8 bytes
+  token  9468 holds bytes [240, 159] decoded alone: '�'
+  token   239 holds bytes [145]      decoded alone: '�'
+  token   233 holds bytes [139]      decoded alone: '�'
+  all 3 tokens decoded together: '👋'
+
+Our 300-token BPE (loaded from part1-text-to-tokens/output/tokenizer.json) vs cl100k_base
+  text             characters  bytes   ours  cl100k
+  Shakespeare             147    147    102      34
+  modern English          144    144    104      28
+
+[exit 0, wall time 0.24 s]
+
+------------------------------------------------------------------------------
+
+$ python part2-spelling/step1_what_the_model_sees.py
+Encoding: cl100k_base  (n_vocab 100,277, the highest token ID + 1)
+Spaces are shown as the open-box symbol so you can see them.
+
+'ubiquitous'  (the video's example, no leading space)
+  human sees : u b i q u i t o u s   <- 10 character(s)
+  model gets : [392, 5118, 50855]   <- 3 token(s)
+       id  piece            bytes  r/R inside
+      392  'ub'                 2           0
+     5118  'iqu'                3           0
+    50855  'itous'              5           0
+
+'␣ubiquitous'  (same word after a space: a different token)
+  human sees : ␣ u b i q u i t o u s   <- 11 character(s)
+  model gets : [64564]   <- 1 token(s)
+       id  piece            bytes  r/R inside
+    64564  '␣ubiquitous'       11           0
+
+'strawberry'  (no leading space)
+  human sees : s t r a w b e r r y   <- 10 character(s)
+  model gets : [496, 675, 15717]   <- 3 token(s)
+       id  piece            bytes  r/R inside
+      496  'str'                3           1
+      675  'aw'                 2           0
+    15717  'berry'              5           2
+
+'␣strawberry'  (with a leading space: ONE token)
+  human sees : ␣ s t r a w b e r r y   <- 11 character(s)
+  model gets : [73700]   <- 1 token(s)
+       id  piece            bytes  r/R inside
+    73700  '␣strawberry'       11           3
+
+'Strawberry'  (capital S changes the split)
+  human sees : S t r a w b e r r y   <- 10 character(s)
+  model gets : [2645, 675, 15717]   <- 3 token(s)
+       id  piece            bytes  r/R inside
+     2645  'Str'                3           1
+      675  'aw'                 2           0
+    15717  'berry'              5           2
+
+'STRAWBERRY'  (all caps splits into four pieces)
+  human sees : S T R A W B E R R Y   <- 10 character(s)
+  model gets : [790, 22275, 33, 73995]   <- 4 token(s)
+       id  piece            bytes  r/R inside
+      790  'ST'                 2           0
+    22275  'RAW'                3           1
+       33  'B'                  1           0
+    73995  'ERRY'               4           2
+
+"How␣many␣r's␣are␣in␣strawberry?"  (the real question, as the model receives it)
+  human sees : H o w ␣ m a n y ␣ r ' s ␣ a r e ␣ i n ␣ s t r a w b e r r y ?   <- 31 character(s)
+  model gets : [4438, 1690, 436, 596, 527, 304, 73700, 30]   <- 8 token(s)
+       id  piece            bytes  r/R inside
+     4438  'How'                3           0
+     1690  '␣many'              5           0
+      436  '␣r'                 2           1
+      596  "'s"                 2           0
+      527  '␣are'               4           1
+      304  '␣in'                3           0
+    73700  '␣strawberry'       11           3
+       30  '?'                  1           0
+
+Same word, different spellings, different token sequences
+------------------------------------------------------------
+  strawberry   -> 3 token(s): [496, 675, 15717]
+  ␣strawberry  -> 1 token(s): [73700]
+  Strawberry   -> 3 token(s): [2645, 675, 15717]
+  STRAWBERRY   -> 4 token(s): [790, 22275, 33, 73995]
+
+Only ' strawberry' (with the leading space, as it appears in a real
+sentence) is a SINGLE token here. The model receives one number, 73700,
+and nothing in that number spells out s-t-r-a-w-b-e-r-r-y.
+Inside the network an ID just selects one row of a table of learned numbers
+(an embedding). What the model knows about the letters behind an ID has to
+be learned from its training text; it cannot read them off the digits.
+
+[exit 0, wall time 0.08 s]
+
+------------------------------------------------------------------------------
+
+$ python part2-spelling/step2_use_code.py
+Task 1: characters of 'ubiquitous' in steps of 3 (the video's task uses 3)
+  index :  0  1  2  3  4  5  6  7  8  9
+  char  :  u  b  i  q  u  i  t  o  u  s
+  pick  :  *        *        *        *
+  code  : 'ubiquitous'[::3]
+  answer: 'uqts'
+
+Task 2: how many 'r' are in 'strawberry'?
+  letters: s t r a w b e r r y
+  matches: . . r . . . . r r .
+  code   : 'strawberry'.count('r')
+  answer : 3
+
+Why this works for code but is hard for a model
+------------------------------------------------------------
+  * The interpreter holds the string as characters, so indexing and
+    counting are exact, mechanical steps.
+  * A model holds a few token IDs. Copying the string into a code
+    snippet only asks it to reproduce the text it was given, which it
+    does well. The indexing or counting then happens outside the model.
+  * Answering directly is harder in a different way for each task. Every
+    third character needs the letters inside each token AND position
+    tracking. Counting r's needs the letters inside each token AND an
+    accurate tally.
+  * This only helps if the chat actually has a tool that runs the code.
+    A model that merely writes the snippet has not run it.
+
+[exit 0, wall time 0.02 s]
+
+------------------------------------------------------------------------------
+
+$ python part2-spelling/step3_why_not_characters.py
+Sequence length for the same 20,000 characters of text
+  (pairs = position-to-position comparisons in self-attention = length squared)
+  unit             length  chars/unit  length vs cl100k  pairs vs cl100k
+  ----------------------------------------------------------------------
+  characters       20,000        1.00             3.67x            13.4x
+  UTF-8 bytes      20,000        1.00             3.67x            13.4x
+  our BPE          14,107        1.42             2.59x             6.7x
+  cl100k_base       5,455        3.67             1.00x             1.0x
+  o200k_base        5,344        3.74             0.98x             1.0x
+
+What the last column means
+------------------------------------------------------------
+  A Transformer is the network design behind these models. It is built
+  from layers, and in each layer self-attention lets every position in
+  the sequence look at every other position. 'pairs' counts those
+  position-to-position comparisons: n positions give n * n pairs.
+  Per layer the cost grows as O(n^2 * d) for sequence length n and
+  layer width d (Table 1 of Vaswani et al., 2017). The column covers
+  only that one part and ignores everything else in the model, so treat
+  it as a rough picture, not the cost of the whole model.
+  Measured here: character-level input is 3.67x longer than
+  cl100k tokens, so it needs about 13.4x as many attention pairs.
+  This text is ASCII only, so characters and bytes match. For other
+  scripts or emoji, bytes grow faster than characters.
+
+  Two cautions about the comparison. Our BPE and cl100k_base differ in
+  training text and in how they pre-split text, not only in vocabulary
+  size. And a big vocabulary has costs too: one more row in the embedding
+  table and one more output score for every token it adds, and a rarer
+  token is seen less often during training.
+
+Research on models that skip tokens (abstract pages read, one line each)
+------------------------------------------------------------
+  ByT5       : a standard Transformer with few changes reads raw bytes and
+               holds up better than token models on noisy text.
+  MEGABYTE   : splits long byte sequences into patches, with a local model
+               inside each patch and a global one across patches.
+  BLT        : groups bytes into patches whose size depends on how hard the
+               next byte is to predict, aiming to match token models at
+               lower inference cost.
+  These are active research; which approach wins is still open.
+  Attention Is All You Need (Table 1): https://arxiv.org/abs/1706.03762
+  ByT5: https://arxiv.org/abs/2105.13626
+  MEGABYTE: https://arxiv.org/abs/2305.07185
+  Byte Latent Transformer: https://arxiv.org/abs/2412.09871
+
+[exit 0, wall time 0.18 s]
+
+------------------------------------------------------------------------------

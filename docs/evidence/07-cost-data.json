@@ -1,0 +1,132 @@
+{
+ "method": "Method (same as the sibling repo): read every assistant message in the transcripts, deduplicate by message id (streamed messages repeat), sum the usage fields, and price them at list rates per 1M tokens. Cache write = 1.25x input, cache read = 0.1x input.",
+ "rates_per_1m_tokens_usd": {
+  "opus": [
+   15.0,
+   75.0
+  ],
+  "sonnet": [
+   3.0,
+   15.0
+  ],
+  "haiku": [
+   1.0,
+   5.0
+  ]
+ },
+ "agents": [
+  {
+   "role": "part 2: why models struggle with spelling",
+   "model": "claude-sonnet-5-5",
+   "api_calls": 18,
+   "input": 38,
+   "output": 20453,
+   "cache_write": 113312,
+   "cache_read": 2039015,
+   "tool_calls": 22,
+   "est_usd": 1.34,
+   "est_usd_without_cache": 6.76,
+   "est_usd_if_opus": 6.72
+  },
+  {
+   "role": "part 1: bytes + BPE + GPT-4 tokenizer",
+   "model": "claude-sonnet-5-5",
+   "api_calls": 19,
+   "input": 38,
+   "output": 43000,
+   "cache_write": 154150,
+   "cache_read": 2330516,
+   "tool_calls": 23,
+   "est_usd": 1.92,
+   "est_usd_without_cache": 8.1,
+   "est_usd_if_opus": 9.61
+  },
+  {
+   "role": "integrator",
+   "model": "claude-sonnet-5-5",
+   "api_calls": 33,
+   "input": 68,
+   "output": 27913,
+   "cache_write": 144898,
+   "cache_read": 4550236,
+   "tool_calls": 39,
+   "est_usd": 2.33,
+   "est_usd_without_cache": 14.5,
+   "est_usd_if_opus": 11.64
+  },
+  {
+   "role": "review: code + newcomer run",
+   "model": "claude-sonnet-5-5",
+   "api_calls": 19,
+   "input": 40,
+   "output": 25723,
+   "cache_write": 160311,
+   "cache_read": 2714310,
+   "tool_calls": 29,
+   "est_usd": 1.8,
+   "est_usd_without_cache": 9.01,
+   "est_usd_if_opus": 9.01
+  },
+  {
+   "role": "documenter",
+   "model": "claude-sonnet-5-5",
+   "api_calls": 9,
+   "input": 18,
+   "output": 20298,
+   "cache_write": 163119,
+   "cache_read": 1145863,
+   "tool_calls": 11,
+   "est_usd": 1.26,
+   "est_usd_without_cache": 4.23,
+   "est_usd_if_opus": 6.3
+  },
+  {
+   "role": "fixer",
+   "model": "claude-sonnet-5-5",
+   "api_calls": 48,
+   "input": 96,
+   "output": 55262,
+   "cache_write": 226261,
+   "cache_read": 8783375,
+   "tool_calls": 53,
+   "est_usd": 4.31,
+   "est_usd_without_cache": 27.86,
+   "est_usd_if_opus": 21.56
+  },
+  {
+   "role": "review: facts + teaching",
+   "model": "claude-sonnet-5-5",
+   "api_calls": 22,
+   "input": 46,
+   "output": 27106,
+   "cache_write": 173341,
+   "cache_read": 2982368,
+   "tool_calls": 35,
+   "est_usd": 1.95,
+   "est_usd_without_cache": 9.87,
+   "est_usd_if_opus": 9.76
+  }
+ ],
+ "orchestrating_session": {
+  "role": "orchestrating session (main)",
+  "model": "claude-opus-5-5",
+  "api_calls": 46,
+  "input": 98,
+  "output": 58877,
+  "cache_write": 217400,
+  "cache_read": 9008792,
+  "tool_calls": 48,
+  "est_usd": 22.01,
+  "est_usd_without_cache": 142.81,
+  "est_usd_if_opus": 22.01
+ },
+ "totals": {
+  "agents_usd": 14.91,
+  "agents_tokens": 25901174,
+  "agents_tool_calls": 212,
+  "session_usd": 22.01,
+  "all_usd": 36.92,
+  "all_usd_without_cache": 223.14,
+  "agents_usd_if_opus": 74.6
+ }
+}

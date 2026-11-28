@@ -1,0 +1,22 @@
+Evidence 02b: readable train_plain versus the fast trainer on the full corpus
+Date: 2026-11-28
+Python: 3.12.16  tiktoken: 0.14.0
+Machine: Darwin arm64 (laptop, timings vary)
+Working directory: repo root
+==============================================================================
+
+$ .venv/bin/python - <<'PY'   (script at the end of this file; vocab size 512, data/tinyshakespeare.txt)
+fast trainer  (BPETokenizer.train):   0.88 s
+plain trainer (train_plain)       :  21.33 s
+merges equal as dicts            : True
+merge order equal                : True
+
+Script that was run (saved here so the timing can be reproduced):
+
+    import sys, time
+    sys.path.insert(0, "part1-text-to-tokens")
+    from bpe import BPETokenizer, train_plain
+    text = open("data/tinyshakespeare.txt", encoding="utf-8").read()
+    t = time.perf_counter(); fast = BPETokenizer(); fast.train(text, 512); fast_s = time.perf_counter() - t
+    t = time.perf_counter(); plain = train_plain(text, 512); plain_s = time.perf_counter() - t
+    print(fast_s, plain_s, fast.merges == plain, list(fast.merges.items()) == list(plain.items()))

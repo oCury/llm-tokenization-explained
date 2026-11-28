@@ -1,0 +1,193 @@
+Evidence 02: Part 1 run (step1, step2 at default vocab 512, step3)
+Date: 2026-11-28
+Python: 3.12.16  tiktoken: 0.14.0
+Machine: Darwin arm64 (laptop, timings vary)
+Working directory: repo root
+==============================================================================
+
+$ .venv/bin/python part1-text-to-tokens/step1_bytes.py
+Text: 'hello world, olá 👋'
+
+The same text at three levels of detail
+  level        symbols in vocabulary    sequence length
+  characters   very large (Unicode)                  18
+  bytes        256                                   22
+  bits         2                                    176
+  Going from bits to bytes made the sequence 8x shorter.
+
+Characters are not bytes
+  code point  bytes  as numbers               char
+  U+0068      1      [104]                    'h'
+  U+0065      1      [101]                    'e'
+  U+006C      1      [108]                    'l'
+  U+006C      1      [108]                    'l'
+  U+006F      1      [111]                    'o'
+  U+0020      1      [32]                     ' '
+  U+0077      1      [119]                    'w'
+  U+006F      1      [111]                    'o'
+  U+0072      1      [114]                    'r'
+  U+006C      1      [108]                    'l'
+  U+0064      1      [100]                    'd'
+  U+002C      1      [44]                     ','
+  U+0020      1      [32]                     ' '
+  U+006F      1      [111]                    'o'
+  U+006C      1      [108]                    'l'
+  U+00E1      2      [195, 161]               'á'
+  U+0020      1      [32]                     ' '
+  U+1F44B     4      [240, 159, 145, 139]     '👋'
+
+The first 12 bytes, as numbers and as opaque IDs
+  numbers: [104, 101, 108, 108, 111, 32, 119, 111, 114, 108, 100, 44]
+  glyphs:  ⡨ ⡥ ⡬ ⡬ ⡯ ⠠ ⡷ ⡯ ⡲ ⡬ ⡤ ⠬
+  Each glyph is only a label for one of 256 symbols. What matters to a model is
+  which symbol it is, not the number or picture we use to write it down.
+
+18 characters became 22 bytes (4 extra), because
+accented letters take 2 bytes and emoji take up to 4 in UTF-8.
+Bytes are the first rung of the ladder. Byte Pair Encoding (bpe.py) climbs further:
+it adds new symbols for common byte pairs, trading a bigger vocabulary for a
+shorter sequence.
+
+[exit 0, wall time 0.02 s]
+
+------------------------------------------------------------------------------
+
+$ .venv/bin/python part1-text-to-tokens/step2_train_bpe.py
+Corpus: tinyshakespeare.txt, 1,115,394 characters, 1,115,394 bytes
+Trained 256 merges (vocab 512) in 0.91 s
+
+The first 10 merges (a space is shown as the open box)
+  'times' = how often the pair occurred when it was chosen (overlapping repeats count)
+  rank  new id  pair of ids    times   new symbol
+  0     256     (101, 32)      27643   e␣
+  1     257     (116, 104)     22739   th
+  2     258     (116, 32)      16508   t␣
+  3     259     (115, 32)      15364   s␣
+  4     260     (100, 32)      14165   d␣
+  5     261     (44, 32)       14098   ,␣
+  6     262     (111, 117)     12730   ou
+  7     263     (101, 114)     11771   er
+  8     264     (105, 110)     10606   in
+  9     265     (121, 32)      10283   y␣
+
+The video's example pair (116, 32) = 't' then a space was merged at rank 2 (new id 258), 16508 times.
+
+Compression curve: a bigger vocabulary gives a shorter sequence
+  vocab size  sequence length  bytes per token
+         256        1,115,394             1.00
+         300          788,667             1.41
+         350          695,868             1.60
+         400          640,353             1.74
+         450          602,225             1.85
+         500          574,057             1.94
+         512          568,210             1.96
+
+Round trip decode(encode(text)) == text: OK
+  1,115,394 bytes -> 568,210 tokens in 0.87 s
+
+Saved tokenizer to part1-text-to-tokens/output/tokenizer.json
+
+[exit 0, wall time 1.84 s]
+
+------------------------------------------------------------------------------
+
+$ .venv/bin/python part1-text-to-tokens/step3_gpt4_tokenizer.py
+Encoding: cl100k_base (GPT-4), n_vocab = 100,277
+
+The video's demos
+  'hello world'
+    2 tokens: [15339, 1917]
+    pieces:  ['hello', '␣world']
+  'helloworld'
+    2 tokens: [71, 96392]
+    pieces:  ['h', 'elloworld']
+  'hello  world'
+    3 tokens: [15339, 220, 1917]
+    pieces:  ['hello', '␣', '␣world']
+  'Hello world'
+    2 tokens: [9906, 1917]
+    pieces:  ['Hello', '␣world']
+  'HELLO WORLD'
+    3 tokens: [51812, 1623, 51991]
+    pieces:  ['HEL', 'LO', '␣WORLD']
+
+Vocabulary sizes (n_vocab = highest token ID + 1)
+  encoding      n_vocab  learned tokens  special tokens
+  gpt2           50,257          50,256               1
+  cl100k_base   100,277         100,256               5
+  o200k_base    200,019         199,998               2
+
+cl100k_base: 100,256 learned tokens use IDs 0 to 100,255.
+Its special tokens sit at these IDs, with unused IDs in between:
+   100257  <|endoftext|>
+   100258  <|fim_prefix|>
+   100259  <|fim_middle|>
+   100260  <|fim_suffix|>
+   100276  <|endofprompt|>
+
+Tokens are bytes, not always characters: '👋' is 4 UTF-8 bytes
+  token  9468 holds bytes [240, 159] decoded alone: '�'
+  token   239 holds bytes [145]      decoded alone: '�'
+  token   233 holds bytes [139]      decoded alone: '�'
+  all 3 tokens decoded together: '👋'
+
+Our 512-token BPE (loaded from part1-text-to-tokens/output/tokenizer.json) vs cl100k_base
+  text             characters  bytes   ours  cl100k
+  Shakespeare             147    147     79      34
+  modern English          144    144     84      28
+
+[exit 0, wall time 0.24 s]
+
+------------------------------------------------------------------------------
+
+$ .venv/bin/python part1-text-to-tokens/step3_gpt4_tokenizer.py --text ubiquitous
+Encoding: cl100k_base (GPT-4), n_vocab = 100,277
+
+The video's demos
+  'hello world'
+    2 tokens: [15339, 1917]
+    pieces:  ['hello', '␣world']
+  'helloworld'
+    2 tokens: [71, 96392]
+    pieces:  ['h', 'elloworld']
+  'hello  world'
+    3 tokens: [15339, 220, 1917]
+    pieces:  ['hello', '␣', '␣world']
+  'Hello world'
+    2 tokens: [9906, 1917]
+    pieces:  ['Hello', '␣world']
+  'HELLO WORLD'
+    3 tokens: [51812, 1623, 51991]
+    pieces:  ['HEL', 'LO', '␣WORLD']
+  'ubiquitous'
+    3 tokens: [392, 5118, 50855]
+    pieces:  ['ub', 'iqu', 'itous']
+
+Vocabulary sizes (n_vocab = highest token ID + 1)
+  encoding      n_vocab  learned tokens  special tokens
+  gpt2           50,257          50,256               1
+  cl100k_base   100,277         100,256               5
+  o200k_base    200,019         199,998               2
+
+cl100k_base: 100,256 learned tokens use IDs 0 to 100,255.
+Its special tokens sit at these IDs, with unused IDs in between:
+   100257  <|endoftext|>
+   100258  <|fim_prefix|>
+   100259  <|fim_middle|>
+   100260  <|fim_suffix|>
+   100276  <|endofprompt|>
+
+Tokens are bytes, not always characters: '👋' is 4 UTF-8 bytes
+  token  9468 holds bytes [240, 159] decoded alone: '�'
+  token   239 holds bytes [145]      decoded alone: '�'
+  token   233 holds bytes [139]      decoded alone: '�'
+  all 3 tokens decoded together: '👋'
+
+Our 512-token BPE (loaded from part1-text-to-tokens/output/tokenizer.json) vs cl100k_base
+  text             characters  bytes   ours  cl100k
+  Shakespeare             147    147     79      34
+  modern English          144    144     84      28
+
+[exit 0, wall time 0.24 s]
+
+------------------------------------------------------------------------------

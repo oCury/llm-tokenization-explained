@@ -1,0 +1,54 @@
+name: tests
+
+# Runs the unit tests and a smoke run of all six scripts. Pushes are limited to main so a
+# pull request branch in this repo does not run the same jobs twice (push + pull_request).
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+# The job only reads the repository, so give the token the least it needs.
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10  # a normal run takes well under a minute; this stops a hung download
+    steps:
+      # checkout v7 and setup-python v7 both declare `using: node24` in their action.yml,
+      # so they avoid the Node 20 deprecation warning.
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: python -m pip install -r requirements.txt
+
+      # tiktoken downloads each vocabulary file once. Retry a few times so one transient
+      # network failure does not fail the whole job; later steps then read the cache.
+      - name: Warm the tiktoken cache
+        run: |
+          for attempt in 1 2 3; do
+            python -c "import tiktoken; [tiktoken.get_encoding(n) for n in ('gpt2', 'cl100k_base', 'o200k_base')]" && break
+            echo "download failed (attempt $attempt), retrying in 10 s"; sleep 10
+          done
+
+      - name: Unit tests
+        run: python -m unittest discover -s tests -v
+
+      # A small vocabulary keeps the smoke run quick. Step 2 must come before the
+      # scripts that load part1-text-to-tokens/output/tokenizer.json.
+      - name: Smoke run, part 1
+        run: |
+          python part1-text-to-tokens/step1_bytes.py
+          python part1-text-to-tokens/step2_train_bpe.py --vocab-size 300
+          python part1-text-to-tokens/step3_gpt4_tokenizer.py
+
+      - name: Smoke run, part 2
+        run: |
+          python part2-spelling/step1_what_the_model_sees.py
+          python part2-spelling/step2_use_code.py
+          python part2-spelling/step3_why_not_characters.py

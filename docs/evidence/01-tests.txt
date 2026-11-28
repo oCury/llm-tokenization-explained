@@ -1,0 +1,89 @@
+Evidence 01: full unit test suite
+Date: 2026-11-28
+Python: 3.12.16  tiktoken: 0.14.0
+Machine: Darwin arm64 (laptop, timings vary)
+Working directory: repo root
+==============================================================================
+
+$ .venv/bin/python -m unittest discover -s tests -v
+test_encode_matches_naive_on_random_texts (test_bpe.AgainstPlainVersionTests.test_encode_matches_naive_on_random_texts) ... ok
+test_runs_of_one_symbol (test_bpe.AgainstPlainVersionTests.test_runs_of_one_symbol) ... ok
+test_training_matches_plain_on_random_texts (test_bpe.AgainstPlainVersionTests.test_training_matches_plain_on_random_texts) ... ok
+test_encode (test_bpe.HandWorkedExampleTests.test_encode) ... ok
+test_merges (test_bpe.HandWorkedExampleTests.test_merges) ... ok
+test_overlapping_run_merges_left_to_right (test_bpe.HandWorkedExampleTests.test_overlapping_run_merges_left_to_right) ... ok
+test_records (test_bpe.HandWorkedExampleTests.test_records) ... ok
+test_encode_applies_lowest_rank_first (test_bpe.RankOrderTests.test_encode_applies_lowest_rank_first) ... ok
+test_later_merge_can_build_on_earlier_one (test_bpe.RankOrderTests.test_later_merge_can_build_on_earlier_one) ... ok
+test_decode_replaces_broken_utf8 (test_bpe.RoundTripTests.test_decode_replaces_broken_utf8) ... ok
+test_decode_unknown_id_raises (test_bpe.RoundTripTests.test_decode_unknown_id_raises) ... ok
+test_round_trip_after_training (test_bpe.RoundTripTests.test_round_trip_after_training) ... ok
+test_round_trip_before_training (test_bpe.RoundTripTests.test_round_trip_before_training) ... ok
+test_untrained_tokenizer_is_plain_utf8_bytes (test_bpe.RoundTripTests.test_untrained_tokenizer_is_plain_utf8_bytes) ... ok
+test_file_format (test_bpe.SaveLoadTests.test_file_format) ... ok
+test_load_missing_file_raises_file_not_found (test_bpe.SaveLoadTests.test_load_missing_file_raises_file_not_found) ... ok
+test_load_rejects_a_repeated_pair (test_bpe.SaveLoadTests.test_load_rejects_a_repeated_pair) ... ok
+test_load_rejects_corrupt_json_with_a_clear_error (test_bpe.SaveLoadTests.test_load_rejects_corrupt_json_with_a_clear_error) ... ok
+test_load_rejects_out_of_order_ids (test_bpe.SaveLoadTests.test_load_rejects_out_of_order_ids) ... ok
+test_load_rejects_unknown_symbol (test_bpe.SaveLoadTests.test_load_rejects_unknown_symbol) ... ok
+test_load_rejects_wrong_shapes (test_bpe.SaveLoadTests.test_load_rejects_wrong_shapes) ... ok
+test_load_rejects_wrong_version (test_bpe.SaveLoadTests.test_load_rejects_wrong_version) ... ok
+test_save_load_gives_identical_encodings (test_bpe.SaveLoadTests.test_save_load_gives_identical_encodings) ... ok
+test_count_is_overlapping_occurrences_not_replacements (test_bpe.TrainingRulesTests.test_count_is_overlapping_occurrences_not_replacements) ... ok
+test_more_merges_never_make_the_text_longer (test_bpe.TrainingRulesTests.test_more_merges_never_make_the_text_longer) ... ok
+test_readable_shows_spaces_and_newlines (test_bpe.TrainingRulesTests.test_readable_shows_spaces_and_newlines) ... ok
+test_stops_early_when_text_runs_out_of_pairs (test_bpe.TrainingRulesTests.test_stops_early_when_text_runs_out_of_pairs) ... ok
+test_train_plain_rejects_small_vocab (test_bpe.TrainingRulesTests.test_train_plain_rejects_small_vocab) ... ok
+test_training_again_starts_from_scratch (test_bpe.TrainingRulesTests.test_training_again_starts_from_scratch) ... ok
+test_training_is_deterministic (test_bpe.TrainingRulesTests.test_training_is_deterministic) ... ok
+test_vocab_bytes_are_concatenations (test_bpe.TrainingRulesTests.test_vocab_bytes_are_concatenations) ... ok
+test_vocab_size_256_learns_nothing (test_bpe.TrainingRulesTests.test_vocab_size_256_learns_nothing) ... ok
+test_vocab_size_below_256_raises (test_bpe.TrainingRulesTests.test_vocab_size_below_256_raises) ... ok
+test_corrupt_file_trains_in_memory_and_says_why (test_part1.OurTokenizerFallbackTests.test_corrupt_file_trains_in_memory_and_says_why) ... ok
+test_missing_file_trains_in_memory (test_part1.OurTokenizerFallbackTests.test_missing_file_trains_in_memory) ... ok
+test_step1_accepts_custom_text (test_part1.StepScriptTests.test_step1_accepts_custom_text) ... ok
+test_step1_rejects_empty_text (test_part1.StepScriptTests.test_step1_rejects_empty_text) ... ok
+test_step1_runs_and_shows_multibyte_characters (test_part1.StepScriptTests.test_step1_runs_and_shows_multibyte_characters) ... ok
+test_step2_rejects_vocab_below_256 (test_part1.StepScriptTests.test_step2_rejects_vocab_below_256) ... ok
+test_step2_reports_a_corpus_that_is_not_utf8 (test_part1.StepScriptTests.test_step2_reports_a_corpus_that_is_not_utf8) ... ok
+test_step2_reports_a_missing_corpus_without_a_traceback (test_part1.StepScriptTests.test_step2_reports_a_missing_corpus_without_a_traceback) ... ok
+test_step2_reports_an_empty_corpus (test_part1.StepScriptTests.test_step2_reports_an_empty_corpus) ... ok
+test_step2_trains_on_a_small_corpus_and_saves_json (test_part1.StepScriptTests.test_step2_trains_on_a_small_corpus_and_saves_json) ... ok
+test_step3_reproduces_the_demos (test_part1.StepScriptTests.test_step3_reproduces_the_demos) ... ok
+test_all_caps_demo (test_part1.TiktokenDemoTests.test_all_caps_demo) ... ok
+test_case_and_spacing_change_the_tokens (test_part1.TiktokenDemoTests.test_case_and_spacing_change_the_tokens) ... ok
+test_cl100k_ids_match_the_video_demos (test_part1.TiktokenDemoTests.test_cl100k_ids_match_the_video_demos) ... ok
+test_emoji_is_split_across_tokens_and_needs_all_of_them (test_part1.TiktokenDemoTests.test_emoji_is_split_across_tokens_and_needs_all_of_them) ... ok
+test_n_vocab_is_highest_id_plus_one_not_a_count_of_tokens (test_part1.TiktokenDemoTests.test_n_vocab_is_highest_id_plus_one_not_a_count_of_tokens) ... ok
+test_round_trip_through_tiktoken (test_part1.TiktokenDemoTests.test_round_trip_through_tiktoken) ... ok
+test_vocabulary_sizes (test_part1.TiktokenDemoTests.test_vocabulary_sizes) ... ok
+test_attention_ratio_is_squared (test_part2.SequenceLengthTest.test_attention_ratio_is_squared) ... ok
+test_bytes_exceed_characters_for_non_ascii (test_part2.SequenceLengthTest.test_bytes_exceed_characters_for_non_ascii) ... ok
+test_empty_corpus_is_a_clear_error (test_part2.SequenceLengthTest.test_empty_corpus_is_a_clear_error) ... ok
+test_lengths_differ_detects_wide_characters (test_part2.SequenceLengthTest.test_lengths_differ_detects_wide_characters) ... ok
+test_lengths_for_ascii_text (test_part2.SequenceLengthTest.test_lengths_for_ascii_text) ... ok
+test_missing_corpus_is_a_clear_error (test_part2.SequenceLengthTest.test_missing_corpus_is_a_clear_error) ... ok
+test_missing_tokenizer_file_is_reported_not_raised (test_part2.SequenceLengthTest.test_missing_tokenizer_file_is_reported_not_raised) ... ok
+test_real_encoding_gives_shorter_sequences_than_characters (test_part2.SequenceLengthTest.test_real_encoding_gives_shorter_sequences_than_characters) ... ok
+test_table_is_relative_to_reference (test_part2.SequenceLengthTest.test_table_is_relative_to_reference) ... ok
+test_leading_space_makes_ubiquitous_one_token (test_part2.TokenIdsTest.test_leading_space_makes_ubiquitous_one_token) ... ok
+test_o200k_changes_the_numbers (test_part2.TokenIdsTest.test_o200k_changes_the_numbers) ... ok
+test_rows_decode_back_to_the_text (test_part2.TokenIdsTest.test_rows_decode_back_to_the_text) ... ok
+test_single_token_hides_all_three_rs (test_part2.TokenIdsTest.test_single_token_hides_all_three_rs) ... ok
+test_special_token_text_is_treated_as_ordinary_text (test_part2.TokenIdsTest.test_special_token_text_is_treated_as_ordinary_text) ... ok
+test_split_emoji_rows_keep_their_raw_bytes (test_part2.TokenIdsTest.test_split_emoji_rows_keep_their_raw_bytes) ... ok
+test_step1_script_prints_the_key_point (test_part2.TokenIdsTest.test_step1_script_prints_the_key_point) ... ok
+test_strawberry_is_one_token_inside_the_real_question (test_part2.TokenIdsTest.test_strawberry_is_one_token_inside_the_real_question) ... ok
+test_strawberry_variants_split_differently (test_part2.TokenIdsTest.test_strawberry_variants_split_differently) ... ok
+test_ubiquitous_is_three_tokens (test_part2.TokenIdsTest.test_ubiquitous_is_three_tokens) ... ok
+test_vocab_size_matches_the_video (test_part2.TokenIdsTest.test_vocab_size_matches_the_video) ... ok
+test_count_is_case_sensitive (test_part2.UseCodeTest.test_count_is_case_sensitive) ... ok
+test_count_r_in_strawberry (test_part2.UseCodeTest.test_count_r_in_strawberry) ... ok
+test_every_third_character (test_part2.UseCodeTest.test_every_third_character) ... ok
+test_indexed_table_marks_picked_positions (test_part2.UseCodeTest.test_indexed_table_marks_picked_positions) ... ok
+
+----------------------------------------------------------------------
+Ran 75 tests in 1.231s
+
+OK
+[exit 0]
